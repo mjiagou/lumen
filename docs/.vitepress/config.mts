@@ -5,14 +5,14 @@ import Lumenpkg from '@theojs/lumen/package.json' with { type: 'json' }
 import { head, markdown, nav, search, sidebar, socialLinks, transformPageData } from './configs'
 
 const Lumenversion = `v` + Lumenpkg.version
-const baseUrl = 'https://lumen.theojs.cn'
+const baseUrl = 'https://blog.888467.xyz/'
 
 export default defineConfig({
   // 站点名称
-  title: 'Lumen',
+  title: '888467 出海建站指南',
 
   // 站点介绍
-  description: '✨ 专为 VitePress 打造的主题美化与 Vue 扩展组件库',
+  description: '专注为出海独立开发者提供高效的技术解决方案。包含 Docker 运维、Linux 常用命令、JSON 数据处理及各类开发工具的使用教程。888467.xyz 官方知识库。',
 
   // 站点语言
   lang: 'zh-Hans',
@@ -78,7 +78,7 @@ export default defineConfig({
     },
 
     // 修改链接
-    editLink: { pattern: 'https://github.com/s-theo/lumen/edit/main/docs/:path', text: '为此页提供修改建议' },
+    editLink: { pattern: 'https://github.com/mjiaguo/lumen-blog-888467-10/edit/main/docs/:path', text: '为此页提供修改建议' },
 
     // 目录设置
     outline: 'deep', // 索引级别
@@ -108,13 +108,34 @@ export default defineConfig({
     langMenuLabel: '切换语言',
 
     // 导航栏
-    nav,
+    nav: [
+      { text: '首页', link: '/' },
+      { text: '运维教程', link: '/ops/docker-run-to-compose' },
+      { text: '开发指南', link: '/dev/json-guide' },
+      // 关键：给工具站导流的按钮
+      { text: '🚀 在线工具箱', link: 'https://888467.xyz', target: '_blank' }
+    ],
 
     // 侧边栏
-    sidebar,
-
+    sidebar: [
+      {
+        text: '运维效率',
+        items: [
+          { text: 'Docker Run 转 Compose', link: '/ops/docker-run-to-compose' },
+          { text: 'Linux Crontab 表达式指南', link: '/ops/crontab-guide' }
+        ]
+      },
+      {
+        text: '开发必修',
+        items: [
+          { text: 'JSON 处理大全', link: '/dev/json-guide' },
+          { text: 'UUID vs ULID', link: '/dev/uuid-vs-ulid' }
+        ]
+      }
+    ],
     // 社交链接
-    socialLinks,
+    socialLinks: [
+    { icon: 'github', link: 'https://github.com/mjiaguo/lumen-blog-888467-10' }],
     // 搜索配置
     search: { provider: 'algolia', options: search },
 
